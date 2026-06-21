@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#064e3b">
+  <title>Tahlil Per Bagian - Aplikasi Interaktif</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-emerald-dark">
+  <!-- Dynamic Background Gradients -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- App Wrapper -->
+  <div class="app-container">
+    
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <button id="btn-menu" class="icon-btn" aria-label="Buka Daftar Isi">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+        <div class="header-titles">
+          <h1>Tahlil Per Bagian</h1>
+          <span id="current-category" class="category-badge">Hadrah (Tawasul)</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button id="btn-settings" class="icon-btn" aria-label="Pengaturan">
+          <i class="fa-solid fa-sliders"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Progress Indicator -->
+    <div class="progress-container">
+      <div class="progress-bar-track">
+        <div id="progress-bar-fill" class="progress-bar-fill" style="width: 0%;"></div>
+      </div>
+      <div class="progress-labels">
+        <span id="progress-text">Bagian 1 dari 20</span>
+        <span id="progress-percent">0%</span>
+      </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <main class="app-main">
+      <!-- Arwah Input Box (Dynamic replacement) -->
+      <section class="arwah-card">
+        <div class="arwah-header">
+          <i class="fa-solid fa-hands-praying text-gold"></i>
+          <h3>Kirim Doa Khusus (Nama Arwah)</h3>
+        </div>
+        <p class="arwah-desc">Nama di bawah ini akan otomatis menggantikan penanda <strong>[ARWAH]</strong> di dalam bacaan.</p>
+        <div class="input-wrapper">
+          <input type="text" id="input-arwah" placeholder="Contoh: Alm. Ahmad bin Fulan, Almah. Fatimah binti Fulan" autocomplete="off">
+          <button id="btn-clear-arwah" class="clear-btn" style="display: none;"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </section>
+
+      <!-- Active Reading Card -->
+      <section class="card-reading shadow-glow" id="reading-card">
+        <div class="card-meta">
+          <h2 id="item-title">Memuat...</h2>
+          <span id="item-repeat-badge" class="badge-repeat" style="display: none;">3 Kali</span>
+        </div>
+
+        <div class="card-body">
+          <!-- Arabic Text -->
+          <div id="text-arabic" class="text-arabic leading-arabic" dir="rtl">
+            ِاللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
+          </div>
+
+          <!-- Latin Transliteration -->
+          <div id="text-latin-container" class="text-latin-container">
+            <h4 class="section-label">Latin / Transliterasi</h4>
+            <div id="text-latin" class="text-latin">
+              Bismillahir-rahmanir-rahim...
+            </div>
+          </div>
+
+          <!-- Indonesian Translation -->
+          <div id="text-translation-container" class="text-translation-container">
+            <h4 class="section-label">Terjemahan</h4>
+            <div id="text-translation" class="text-translation">
+              Dengan menyebut nama Allah yang maha pengasih lagi maha penyayang...
+            </div>
+          </div>
+        </div>
+
+        <!-- Interstitial Alert (Takbir/Tahlil Selingan) -->
+        <div id="interstitial-container" class="interstitial-box" style="display: none;">
+          <div class="interstitial-header">
+            <span class="badge-interstitial">Selingan Takbir</span>
+          </div>
+          <div id="interstitial-arabic" class="text-arabic leading-arabic small-arabic" dir="rtl"></div>
+          <div id="interstitial-latin" class="text-latin font-semibold"></div>
+          <div id="interstitial-translation" class="text-translation text-sm"></div>
+        </div>
+        
+        <!-- Tasbih Interactive Counter (Shows up for items with repeat > 1) -->
+        <div id="tasbih-container" class="tasbih-wrapper" style="display: none;">
+          <div class="tasbih-glow-ring"></div>
+          <button id="btn-tasbih" class="tasbih-circle">
+            <div class="tasbih-inner">
+              <span id="tasbih-current">0</span>
+              <span class="tasbih-divider"></span>
+              <span id="tasbih-total">3</span>
+            </div>
+          </button>
+          <div class="tasbih-actions">
+            <button id="btn-reset-tasbih" class="action-btn text-muted"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+            <span class="tasbih-instruction">Sentuh lingkaran untuk menghitung</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <footer class="app-navigation">
+      <button id="btn-prev" class="nav-btn" disabled>
+        <i class="fa-solid fa-chevron-left"></i>
+        <span>Kembali</span>
+      </button>
+      
+      <button id="btn-quick-tasbih" class="quick-tasbih-toggle" aria-label="Buka Tasbih Mandiri">
+        <i class="fa-solid fa-circle-dot"></i>
+      </button>
+
+      <button id="btn-next" class="nav-btn nav-btn-primary">
+        <span>Lanjut</span>
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </footer>
+
+    <!-- Sidebar Drawer (Daftar Isi) -->
+    <div id="drawer-menu" class="drawer drawer-left">
+      <div class="drawer-overlay"></div>
+      <div class="drawer-content">
+        <div class="drawer-header">
+          <h3>Daftar Bacaan Tahlil</h3>
+          <button id="btn-close-menu" class="icon-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="drawer-body" id="drawer-toc-list">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Dashboard (Modal bottom sheet or central dialog) -->
+    <div id="drawer-settings" class="drawer drawer-right">
+      <div class="drawer-overlay"></div>
+      <div class="drawer-content">
+        <div class="drawer-header">
+          <h3>Pengaturan Tampilan</h3>
+          <button id="btn-close-settings" class="icon-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="drawer-body settings-body">
+          <!-- Theme selector -->
+          <div class="settings-group">
+            <h4>Tema Aplikasi</h4>
+            <div class="theme-grid">
+              <button class="theme-selector active" data-theme="theme-emerald-dark">
+                <span class="theme-color-preview" style="background: linear-gradient(135deg, #022c22, #064e3b);"></span>
+                <span class="theme-name">Midnight Emerald</span>
+              </button>
+              <button class="theme-selector" data-theme="theme-emerald-light">
+                <span class="theme-color-preview" style="background: linear-gradient(135deg, #f0fdf4, #dcfce7);"></span>
+                <span class="theme-name">Mint Fresh</span>
+              </button>
+              <button class="theme-selector" data-theme="theme-luxury-dark">
+                <span class="theme-color-preview" style="background: linear-gradient(135deg, #09090b, #18181b);"></span>
+                <span class="theme-name">Charcoal Gold</span>
+              </button>
+              <button class="theme-selector" data-theme="theme-blue-dark">
+                <span class="theme-color-preview" style="background: linear-gradient(135deg, #020617, #0f172a);"></span>
+                <span class="theme-name">Ocean Blue</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Typography sizes -->
+          <div class="settings-group">
+            <div class="settings-flex">
+              <h4>Ukuran Huruf Arab</h4>
+              <span id="label-arabic-size">32px</span>
+            </div>
+            <div class="slider-wrapper">
+              <i class="fa-solid fa-font text-xs"></i>
+              <input type="range" id="slider-arabic-size" min="24" max="48" value="32" step="2">
+              <i class="fa-solid fa-font text-lg"></i>
+            </div>
+          </div>
+
+          <!-- Feature Toggles -->
+          <div class="settings-group">
+            <h4>Tampilkan Konten</h4>
+            
+            <label class="toggle-control">
+              <span class="toggle-label">Transliterasi (Latin)</span>
+              <input type="checkbox" id="toggle-latin" checked>
+              <span class="toggle-slider"></span>
+            </label>
+
+            <label class="toggle-control">
+              <span class="toggle-label">Terjemahan Indonesia</span>
+              <input type="checkbox" id="toggle-translation" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <!-- Sound & Vibe Toggles -->
+          <div class="settings-group">
+            <h4>Efek & Respon</h4>
+
+            <label class="toggle-control">
+              <span class="toggle-label">Suara Ketukan Tasbih</span>
+              <input type="checkbox" id="toggle-sound" checked>
+              <span class="toggle-slider"></span>
+            </label>
+
+            <label class="toggle-control">
+              <span class="toggle-label">Getaran Haptic (Jika didukung)</span>
+              <input type="checkbox" id="toggle-vibe" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <!-- Info / Tutorial -->
+          <div class="settings-info-card">
+            <h5><i class="fa-solid fa-circle-info"></i> Tips Mengaji</h5>
+            <p>Aplikasi ini dirancang untuk memudahkan Anda memimpin atau mengikuti bacaan Tahlil. Aktifkan mode tasbih pada ayat dzikir, ketuk layar untuk berdzikir, dan gunakan nama arwah agar tawasul menjadi lebih personal.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Independent Floating Tasbih Counter (Mandiri) Modal -->
+    <div id="modal-floating-tasbih" class="modal-floating hidden">
+      <div class="modal-overlay"></div>
+      <div class="modal-tasbih-content animate-slide-up">
+        <div class="modal-header">
+          <h3>Tasbih Mandiri</h3>
+          <button id="btn-close-floating-tasbih" class="icon-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body text-center">
+          <p class="text-muted text-sm">Gunakan tasbih serbaguna ini untuk hitungan dzikir eksternal.</p>
+          
+          <div class="floating-counter-display">
+            <span id="floating-count">0</span>
+          </div>
+
+          <div class="floating-tasbih-buttons">
+            <button id="btn-floating-increment" class="floating-tap-btn">
+              <i class="fa-solid fa-fingerprint"></i>
+              <span>KETUK</span>
+            </button>
+            
+            <div class="floating-secondary-actions">
+              <button id="btn-floating-reset" class="action-btn text-red"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+              <div class="target-selector">
+                <span class="text-sm">Target:</span>
+                <select id="select-floating-target">
+                  <option value="unlimited">Tanpa Batas</option>
+                  <option value="33">33 Kali</option>
+                  <option value="100">100 Kali</option>
+                  <option value="1000">1000 Kali</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
